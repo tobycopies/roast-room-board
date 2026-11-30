@@ -5,9 +5,11 @@ import * as ai from "./anthropic.mjs";
 import { S } from "./anthropic.mjs";
 import { SESSIONS_DIR } from "./env.mjs";
 
+// API mode runs on Claude Haiku 5.5 by default: about 25 calls per council, so the cheapest model.
+// SEAT_MODEL / CHAIR_MODEL override it (for example claude-sonnet-5-5 for a weightier Chair).
 export const MODELS = {
-  seat: process.env.SEAT_MODEL || "claude-sonnet-5-5",
-  chair: process.env.CHAIR_MODEL || "claude-opus-5-5",
+  seat: process.env.SEAT_MODEL || "claude-haiku-5-5",
+  chair: process.env.CHAIR_MODEL || "claude-haiku-5-5",
 };
 
 // The board comes from the roster: the saved default board, or every seat it lists.
